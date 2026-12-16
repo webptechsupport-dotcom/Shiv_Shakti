@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Shiv Shakti Travels",
+    "slug": "shiv-shakti-travels",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "shivshaktitravels",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0F172A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shivshaktitravels.app"
+    },
+    "android": {
+      "package": "com.shivshaktitravels.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications"
+    ]
+  }
+}

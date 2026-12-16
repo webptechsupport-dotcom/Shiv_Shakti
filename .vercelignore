@@ -1,0 +1,14 @@
+.git
+.env
+.env*.local
+*.zip
+.stitch
+.agents
+docs
+tests
+apps/mobile
+infrastructure
+playwright-report
+test-results
+coverage
+*.log

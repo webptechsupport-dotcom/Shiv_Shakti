@@ -1,0 +1,128 @@
+import type { BusFleetModel } from "@/types";
+
+export const FLEET_MODELS: BusFleetModel[] = [
+  {
+    id: "volvo-multi-axle-sleeper",
+    name: "Volvo 9600 Multi-Axle AC Sleeper",
+    category: "Volvo Multi-Axle AC Sleeper",
+    layoutType: "sleeper-2x1",
+    seatingCapacity: 36,
+    isAC: true,
+    isSleeper: true,
+    shortDescription:
+      "Flagship overnight mountain coach with 2+1 upper & lower sleeper berths, air suspension, and quiet cabin acoustics.",
+    fullDescription:
+      "Configured for long-haul Himalayan routes, the Volvo Multi-Axle AC Sleeper pairs full-length private berths with pneumatic suspension that smooths mountain curves and highway stretches alike.",
+    exteriorImage: "/images/fleet-volvo-sleeper.jpg",
+    interiorImage: "/images/fleet-interior.jpg",
+    amenities: [
+      "ac",
+      "recliner",
+      "charging",
+      "wifi",
+      "reading_light",
+      "legroom",
+      "luggage",
+      "gps",
+      "clean_interior",
+      "emergency",
+    ],
+    specs: {
+      chassis: "Multi-Axle Intercity Chassis (Demo Spec)",
+      suspension: "Electronically Controlled Air Suspension",
+      climate: "Multi-Zone Automatic Cabin HVAC",
+      configuration: "2+1 Sleeper (18 Lower + 18 Upper Berths)",
+    },
+  },
+  {
+    id: "luxury-ac-semi-sleeper",
+    name: "Himalayan Glider Luxury AC Semi-Sleeper",
+    category: "Luxury AC Semi-Sleeper",
+    layoutType: "2x1-seater",
+    seatingCapacity: 30,
+    isAC: true,
+    isSleeper: false,
+    shortDescription:
+      "Wide 2+1 executive reclining seats with generous calf support, panoramic mountain windows, and personal reading lamps.",
+    fullDescription:
+      "Built for travelers who prefer wide ergonomic seats over flat berths, offering generous aisle space and deep recline angles ideal for both evening and scenic day departures.",
+    exteriorImage: "/images/fleet-semi-sleeper.jpg",
+    interiorImage: "/images/fleet-interior.jpg",
+    amenities: [
+      "ac",
+      "recliner",
+      "charging",
+      "reading_light",
+      "legroom",
+      "luggage",
+      "gps",
+      "clean_interior",
+      "emergency",
+    ],
+    specs: {
+      chassis: "High-Torque Hill Coach Platform (Demo Spec)",
+      suspension: "Pneumatic Cushion Air Ride",
+      climate: "Roof-Mounted Precision AC",
+      configuration: "2+1 Executive Semi-Sleeper (30 Seats)",
+    },
+  },
+  {
+    id: "premium-ac-seater",
+    name: "Shakti Executive Premium AC Seater",
+    category: "Premium AC Seater",
+    layoutType: "2x2-seater",
+    seatingCapacity: 44,
+    isAC: true,
+    isSleeper: false,
+    shortDescription:
+      "Balanced 2+2 cushioned pushback seating with individual charging ports, smooth climate control, and overhead racks.",
+    fullDescription:
+      "Ideal for medium-distance corridors like Chandigarh to Shimla or Delhi to Chandigarh, combining swift boarding with clean, quiet air-conditioned comfort.",
+    exteriorImage: "/images/fleet-ac-seater.jpg",
+    interiorImage: "/images/fleet-interior.jpg",
+    amenities: [
+      "ac",
+      "recliner",
+      "charging",
+      "legroom",
+      "luggage",
+      "gps",
+      "clean_interior",
+      "emergency",
+    ],
+    specs: {
+      chassis: "2-Axle Intercity Touring Coach (Demo Spec)",
+      suspension: "Balanced Parabolic + Air Assist",
+      climate: "High-Capacity Cabin AC",
+      configuration: "2+2 Pushback Seater (44 Seats)",
+    },
+  },
+  {
+    id: "deluxe-non-ac-seater",
+    name: "Valley Cruiser Deluxe Non-AC Seater",
+    category: "Deluxe Non-AC Seater",
+    layoutType: "2x2-seater",
+    seatingCapacity: 44,
+    isAC: false,
+    isSleeper: false,
+    shortDescription:
+      "Value-focused 2+2 daytime hill coach with sliding panoramic windows for crisp mountain air and practical comfort.",
+    fullDescription:
+      "Designed for budget-friendly daytime travel along scenic hill roads, offering clean cushioned seating, generous luggage storage, and reliable daytime schedules.",
+    exteriorImage: "/images/fleet-deluxe.jpg",
+    interiorImage: "/images/fleet-interior.jpg",
+    amenities: [
+      "recliner",
+      "luggage",
+      "gps",
+      "clean_interior",
+      "emergency",
+    ],
+    specs: {
+      chassis: "Mountain-Ready Short-Wheelbase Coach (Demo Spec)",
+      suspension: "Heavy-Duty Hill Suspension",
+      climate: "Cross-Ventilated Panoramic Windows",
+      configuration: "2+2 Deluxe Seater (44 Seats)",
+    },
+  },
+];

@@ -1,0 +1,29 @@
+{
+  "name": "projects/15621345209641036863",
+  "projectId": "15621345209641036863",
+  "title": "SHIV SHAKTI TRAVELS — Premium Bus Booking",
+  "visibility": "PRIVATE",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "MCP",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#FF6B00",
+    "headlineFont": "MANROPE",
+    "bodyFont": "INTER",
+    "colorVariant": "FIDELITY",
+    "overridePrimaryColor": "#0B1324",
+    "overrideSecondaryColor": "#16243D",
+    "overrideTertiaryColor": "#FF6B00",
+    "overrideNeutralColor": "#F8FAFC"
+  },
+  "screens": {
+    "home": {
+      "id": "e72b8285b8bd437ea3bf0b5cc753dcd2",
+      "sourceScreen": "projects/15621345209641036863/screens/e72b8285b8bd437ea3bf0b5cc753dcd2",
+      "width": 2560,
+      "height": 9068
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Ignore artifacts & local build files
+node_modules/
+.next/
+.turbo/
+out/
+dist/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+*.zip
+coverage/
+playwright-report/
+test-results/
