@@ -1,9 +1,9 @@
 import { NestFactory } from "@nestjs/core";
-import type { Request, Response } from "express";
+import type { IncomingMessage, ServerResponse } from "http";
 import { AppModule } from "./app.module";
 import { configureApp } from "./app.setup";
 
-type RequestHandler = (req: Request, res: Response) => unknown;
+type RequestHandler = (req: IncomingMessage, res: ServerResponse) => unknown;
 
 let cachedHandler: RequestHandler | null = null;
 let initPromise: Promise<RequestHandler> | null = null;
@@ -28,18 +28,26 @@ async function getHandler(): Promise<RequestHandler> {
   return initPromise;
 }
 
-export default async function handler(req: Request, res: Response) {
+export default async function handler(
+  req: IncomingMessage,
+  res: ServerResponse
+) {
   try {
     const expressHandler = await getHandler();
     return expressHandler(req, res);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "API initialization failed";
-    res.status(500).json({
-      success: false,
-      error: {
-        code: "API_INIT_FAILED",
-        message,
-      },
-    });
+    const message =
+      err instanceof Error ? err.message : "API initialization failed";
+    res.statusCode = 500;
+    res.setHeader("Content-Type", "application/json");
+    res.end(
+      JSON.stringify({
+        success: false,
+        error: {
+          code: "API_INIT_FAILED",
+          message,
+        },
+      })
+    );
   }
 }
