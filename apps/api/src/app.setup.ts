@@ -28,6 +28,13 @@ export function configureApp(app: INestApplication): void {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  if (process.env.VERCEL_URL) {
+    corsOrigins.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    corsOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+
   app.enableCors({
     origin: (
       origin: string | undefined,

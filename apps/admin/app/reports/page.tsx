@@ -4,7 +4,10 @@ import { Download } from "lucide-react";
 
 export default function AdminReportsPage() {
   const apiUrl =
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
+    process.env.NEXT_PUBLIC_API_URL ||
+    (process.env.NODE_ENV === "production"
+      ? "/api/v1"
+      : "http://localhost:4000/api/v1");
 
   return (
     <div className="space-y-6">

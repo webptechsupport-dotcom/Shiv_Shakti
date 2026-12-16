@@ -43,7 +43,12 @@ export function isAuthError(err: unknown): boolean {
   );
 }
 
+const defaultApiUrl =
+  process.env.NODE_ENV === "production"
+    ? "/api/v1"
+    : "http://localhost:4000/api/v1";
+
 export const adminApi = new ApiClient({
-  baseUrl: process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1",
+  baseUrl: process.env.NEXT_PUBLIC_API_URL || defaultApiUrl,
   getAccessToken: () => getAdminAccessToken(),
 });
