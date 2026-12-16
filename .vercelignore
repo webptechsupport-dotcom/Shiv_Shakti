@@ -6,7 +6,6 @@
 .agents
 docs
 tests
-apps/mobile
 infrastructure
 playwright-report
 test-results
