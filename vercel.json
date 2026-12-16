@@ -11,13 +11,18 @@
       "root": "apps/admin",
       "framework": "nextjs",
       "installCommand": "cd ../.. && NODE_ENV=development pnpm install --frozen-lockfile",
-      "buildCommand": "cd ../.. && ADMIN_BASE_PATH=/admin pnpm turbo run build --filter=@shiv-shakti/admin"
+      "buildCommand": "cd ../.. && ADMIN_BASE_PATH=/admin pnpm turbo run build --filter=@shiv-shakti/admin --env-mode=loose"
     },
     "api": {
       "root": "apps/api",
       "entrypoint": "api/index.js",
       "installCommand": "cd ../.. && NODE_ENV=development pnpm install --frozen-lockfile",
-      "buildCommand": "cd ../.. && pnpm --filter @shiv-shakti/api db:generate && pnpm turbo run build --filter=@shiv-shakti/api"
+      "buildCommand": "cd ../.. && pnpm --filter @shiv-shakti/api db:generate && pnpm turbo run build --filter=@shiv-shakti/api",
+      "functions": {
+        "api/index.js": {
+          "includeFiles": "dist/**"
+        }
+      }
     }
   },
   "rewrites": [

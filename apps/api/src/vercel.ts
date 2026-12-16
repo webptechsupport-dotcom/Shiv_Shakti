@@ -20,12 +20,26 @@ async function getHandler(): Promise<RequestHandler> {
       const instance = app.getHttpAdapter().getInstance() as RequestHandler;
       cachedHandler = instance;
       return instance;
-    })();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
   }
   return initPromise;
 }
 
 export default async function handler(req: Request, res: Response) {
-  const expressHandler = await getHandler();
-  return expressHandler(req, res);
+  try {
+    const expressHandler = await getHandler();
+    return expressHandler(req, res);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "API initialization failed";
+    res.status(500).json({
+      success: false,
+      error: {
+        code: "API_INIT_FAILED",
+        message,
+      },
+    });
+  }
 }

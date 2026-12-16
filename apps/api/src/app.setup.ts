@@ -56,6 +56,10 @@ export function configureApp(app: INestApplication): void {
     .addBearerAuth()
     .build();
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup("api/docs", app, document);
+  try {
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup("api/docs", app, document);
+  } catch {
+    // Swagger UI static assets may be unavailable in bundled serverless environments
+  }
 }
